@@ -1,0 +1,32 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "Harmony",
+        "material": {
+          "storePassword": "***",
+          "keyAlias": "debugKey",
+          "keyPassword": "***",
+          "profile": "signature/DebugProfile.p7b",
+          "certpath": "signature/DebugSignature.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "modules": [
+          {
+            "name": "entry",
+            "srcPath": "entry",
+            "targets": [
+              "default"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

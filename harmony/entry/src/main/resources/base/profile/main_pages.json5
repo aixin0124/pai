@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/Login",
+    "pages/Register",
+    "pages/Home",
+    "pages/Health",
+    "pages/Admin",
+    "pages/History",
+    "pages/Settings"
+  ],
+  "showDuringInit": "pages/Login"
+}

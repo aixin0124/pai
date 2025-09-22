@@ -1,0 +1,7 @@
+{
+  // hvigor 构建配置（最小占位）
+  // 可扩展字段: "execution" (并行), "performance" (缓存), "customTasks" 等
+  "hvigorVersion": "4.0.0", // 示例版本，实际以 DevEco Studio 插件为准
+  "useIncremental": true,
+  "nodeOptions": "--max-old-space-size=2048"
+}

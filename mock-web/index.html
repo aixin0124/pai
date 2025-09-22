@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Health Recommend Mock</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Health Recommend (Mock Web)</h1>
+    <nav>
+      <button data-page="home">首页</button>
+      <button data-page="health">健康</button>
+      <button data-page="history">历史</button>
+      <button data-page="admin">管理员</button>
+      <button data-page="settings">设置</button>
+    </nav>
+  </header>
+  <main>
+    <section id="page-home" class="page active">
+      <h2>首页</h2>
+      <p>导航入口：点击上方标签切换页面。</p>
+      <ul>
+        <li>健康监测：实时心率曲线 + 推荐</li>
+        <li>历史记录：最近 20 条推荐摘要</li>
+        <li>管理员管理：模拟增删</li>
+        <li>设置：切换 Mock / Offline 标志</li>
+      </ul>
+    </section>
+
+    <section id="page-health" class="page">
+      <h2>健康监测与推荐</h2>
+      <div class="stats">
+        <div>心率: <span id="hrVal">--</span> bpm</div>
+        <div>呼吸: <span id="rrVal">--</span> 次/分</div>
+        <div>模式: <span id="modeLabel">Mock</span></div>
+      </div>
+      <canvas id="chart" width="600" height="220"></canvas>
+      <div class="actions">
+        <button id="btnRecommend">获取推荐活动</button>
+      </div>
+      <div id="recommendBox" class="recommend-box hidden">
+        <h3>推荐结果 <small id="sourceTag"></small></h3>
+        <ul id="recommendList"></ul>
+        <p class="time">时间：<span id="recommendTime">--</span></p>
+      </div>
+    </section>
+
+    <section id="page-history" class="page">
+      <h2>推荐历史 (最近 20 条)</h2>
+      <button id="btnClearHistory" class="danger small">清空</button>
+      <table id="historyTable">
+        <thead><tr><th>时间</th><th>心率</th><th>呼吸</th><th>来源</th><th>推荐</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="page-admin" class="page">
+      <h2>管理员管理 (Mock)</h2>
+      <div class="row">
+        <input id="adminName" placeholder="用户名" />
+        <button id="btnAddAdmin">新增</button>
+      </div>
+      <ul id="adminList" class="list"></ul>
+      <p class="hint">说明：此处仅本地数组模拟，可截图表示“分布式写入”。</p>
+    </section>
+
+    <section id="page-settings" class="page">
+      <h2>设置</h2>
+      <div class="row">
+        <label><input type="checkbox" id="chkMock" checked /> Mock 传感器模式</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="chkOffline" /> 离线优先 (跳过服务器)</label>
+      </div>
+      <button id="btnExportHistory" class="small">导出历史 JSON</button>
+      <pre id="exportBox" class="hidden export-box"></pre>
+      <p class="hint">此 Web Mock 不代表真实 ArkTS UI，仅用于生成演示截图。</p>
+    </section>
+  </main>
+  <footer>
+    <span>Mock Web for Screenshot & Demo - No real device APIs.</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
